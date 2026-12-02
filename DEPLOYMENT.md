@@ -28,24 +28,18 @@ managed database reachable from Vercel. Database credentials and signing
 secrets belong in Vercel's encrypted Environment Variables, not in GitHub or
 browser code.
 
-> **Important for this workspace:** `login system/` is currently its own
-> nested Git repository. The parent repository cannot push those app files as
-> ordinary files; adding the folder from the parent can stage only a repository
-> pointer. The simplest setup is to push/deploy `login system/` as its own
-> GitHub repository and set Vercel's Root Directory to that repository's root
-> (`./`). To keep everything in one GitHub repository instead, first preserve
-> the nested repository/history and safely convert it into a normal folder;
-> then set the Vercel Root Directory to `login system`. Do not stage the nested
-> folder from the parent until you have chosen and completed one of these
-> approaches.
+> **Important for this workspace:** `login-system/` is currently a folder inside
+> the parent Git repository. To deploy from this single repository on Vercel,
+> set Vercel's **Root Directory** to `login-system`. (Alternatively, if you ever
+> push `login-system/` as its own standalone GitHub repository, set Vercel's
+> Root Directory to `./`.)
 
 ## 1. Prepare and push the project to GitHub
 
-The parent Git repository root is this folder. In the recommended separate-app
-setup, commit the login application from inside `login system/` to its own
-GitHub repository. Include its app source, `public/cs/`, MySQL schema,
-configuration, `.env.example`, package files/lockfile, and docs. Do not copy
-its `.git` directory into another repository.
+The parent Git repository root is this folder. In the single-repo setup,
+commit the login application inside `login-system/` along with the parent
+repository. Include its app source, `public/cs/`, MySQL schema, configuration,
+`.env.example`, package files/lockfile, and docs.
 
 The parent repository can separately contain the website source/docs and
 assets:
@@ -67,13 +61,13 @@ git diff --cached
 For the separate-app setup, push the `login system/` repository from its own
 directory, not as a folder added to the parent repository. The `website/`
 source is not automatically deployed by that app; its deployed copy is
-`login system/public/cs/`. Keep the copy updated when changing practice pages.
+`login-system/public/cs/`. Keep the copy updated when changing practice pages.
 
 ### Keep these out of Git
 
 - `.env`, `.env.local`, `.env.production`, and any files containing real keys,
   passwords, database URLs, or provider credentials
-- `login system/node_modules/`, `login system/.next/`, build output, and caches
+- `login-system/node_modules/`, `login-system/.next/`, build output, and caches
 - Local database contents, backups, exports, or real user/OTP data
 - Any private certificate/key file (for example a `.pem` file)
 
@@ -83,7 +77,7 @@ is intended to be committed. Check that a secret file is ignored before
 committing:
 
 ```sh
-git check-ignore -v ".env" "login system/.env.local"
+git check-ignore -v ".env" "login-system/.env.local"
 ```
 
 If a real secret was ever committed, deleting the file is not enough: rotate
@@ -94,7 +88,7 @@ that credential immediately and remove it from Git history.
 1. Provision a **managed MySQL** database with a network endpoint Vercel can
    reach. Vercel does not provide the MySQL server for this app.
 2. Connect to that server as its database administrator and run
-   `login system/database/schema.sql`. For example, from the `login system`
+   `login-system/database/schema.sql`. For example, from the `login-system`
    directory with a MySQL command-line client:
 
    ```sh
@@ -119,12 +113,9 @@ The development OTP inspector is disabled in production.
 
 1. In Vercel, choose **Add New → Project**, connect GitHub, and import this
    repository.
-2. With the recommended separate-app repository, set **Root Directory** to
-   `./` (the repository root) and confirm Next.js is detected. If you have
-   safely converted the app to a normal folder in the parent repository, set
-   the Root Directory to `login system` instead. Leave the normal install and
-   build commands (`npm install` and
-   `npm run build`) and Next.js output settings at their defaults.
+2. Set **Root Directory** to `login-system` and confirm Next.js is detected. Leave
+   the normal install and build commands (`npm install` and `npm run build`) and
+   Next.js output settings at their defaults.
 3. Add the environment variables below under **Project → Settings →
    Environment Variables**. Add them for Production, and for Preview only if
    Preview deployments should have access to a separate test database.
@@ -191,7 +182,7 @@ After Vercel reports a successful deployment:
    connection errors. Never paste secrets into deployment logs or support
    messages.
 
-Run local checks from `login system/` before pushing:
+Run local checks from `login-system/` before pushing:
 
 ```sh
 npm run typecheck
