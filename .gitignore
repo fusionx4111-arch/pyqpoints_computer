@@ -1,0 +1,4 @@
+.env*
+!.env.example
+.imagekit_manifest.json
+__pycache__/

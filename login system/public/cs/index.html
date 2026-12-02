@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Computer Science Practice – Class 12 CBSE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <header class="home-header">
+    <a class="home-brand" href="index.html">FusionX Computer Science</a>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span id="home-user" style="font-size:13px;color:var(--muted)"></span>
+      <a class="home-dashboard" href="dashboard.html">Learning Dashboard</a>
+      <a class="home-dashboard" href="/?account=1" style="background:transparent;color:var(--brand)">Account</a>
+      <button type="button" id="home-logout" class="home-dashboard" style="cursor:pointer">Logout</button>
+    </div>
+  </header>
+  <main class="home-wrap">
+    <section class="home-intro">
+      <p class="home-eyebrow">CLASS 12 · CBSE · COMPUTER SCIENCE</p>
+      <h1>Computer Science Question Banks & Practice</h1>
+      <p>Practise Python programming, Data Structures, SQL, and Computer Networks from past papers.</p>
+    </section>
+
+    <section class="home-grid" aria-label="Computer Science Sections">
+      <a class="home-card subject-card" href="computer-cbse-c.html">
+        <span class="home-icon" aria-hidden="true">💻</span>
+        <span class="home-card-title">Computer Science · CBSE C Paper</span>
+        <span class="home-card-copy">157 questions from the CBSE C paper set covering Python functions, file handling, and data structures.</span>
+        <span class="home-card-action">Open Paper C <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="home-card subject-card" href="computer-cbse.html">
+        <span class="home-icon" aria-hidden="true">🖥</span>
+        <span class="home-card-title">Computer Science · CBSE Paper</span>
+        <span class="home-card-copy">157 questions from the standard CBSE board question bank with solutions.</span>
+        <span class="home-card-action">Open CBSE Paper <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="home-card subject-card" href="computer-simple.html">
+        <span class="home-icon" aria-hidden="true">⌨️</span>
+        <span class="home-card-title">Computer Science · Simple Paper</span>
+        <span class="home-card-copy">181 questions from the simple paper set focusing on fundamentals and practice sets.</span>
+        <span class="home-card-action">Open Simple Paper <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="home-card subject-card" href="dashboard.html">
+        <span class="home-icon" aria-hidden="true">📊</span>
+        <span class="home-card-title">CS Learning Dashboard</span>
+        <span class="home-card-copy">Compare your performance across the 3 paper sets and review tricky programming questions.</span>
+        <span class="home-card-action">View Dashboard <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    FX.requireLogin(function(){
+      var u=FX.user(),el=document.getElementById('home-user');
+      if(el&&u)el.textContent='Signed in as '+(u.name||u.email||'Student');
+      var lo=document.getElementById('home-logout');
+      if(lo)lo.onclick=FX.logout;
+    });
+  </script>
+</body>
+</html>
