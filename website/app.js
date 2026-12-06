@@ -46,16 +46,8 @@ FX.loadPdfLibrary=()=>new Promise((resolve,reject)=>{
   if(window.jspdf)return resolve();
   const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';script.onload=resolve;script.onerror=()=>reject(new Error('Could not load the PDF library (check internet connection).'));document.head.appendChild(script);
 });
-FX.imageSrc=path=>{
-  if(!path)return '';
-  if(window.QIMG&&window.QIMG[path])return window.QIMG[path];
-  const base=(C&&C.IMAGE_BASE_URL?C.IMAGE_BASE_URL:'images/').replace(/\/?$/,'/');
-  return base+String(path).replace(/^\/+/,'');
-};
 FX.loadImage=src=>new Promise((resolve,reject)=>{
-  const image=new Image();
-  if(/^https?:\/\//i.test(src))image.crossOrigin='anonymous';
-  image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Image failed to load: '+src));image.src=src;
+  const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Image failed to load: '+src));image.src=src;
 });
 FX.saveBlob=async(blob,name)=>{
   try{if(window.claude&&claude.use){const downloads=await claude.use('downloads');if(downloads){await downloads.save({filename:name,data:blob});return}}}catch(e){if(e&&e.code==='declined')return}

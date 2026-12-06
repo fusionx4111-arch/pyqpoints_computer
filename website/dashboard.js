@@ -13,7 +13,7 @@ const SUBJ_INFO = {
 
 const REVIEW_LEVEL={blue:1,green:2,red:3};
 const REVIEW_LABELS={blue:'Solved',green:'Revise',red:'Board priority'};
-const reviewImageSrc=FX.imageSrc;
+const reviewImageSrc=path=>'images/'+path;
 function reviewSection(level,title,description,questions,progress,file){
   const rows=questions.filter(q=>{
     const status=progress[q.id]&&progress[q.id].review;
