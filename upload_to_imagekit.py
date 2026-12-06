@@ -144,6 +144,19 @@ def save_manifest(manifest_path: Path, manifest: dict[str, dict[str, Any]]) -> N
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")
 
 
+def save_image_map(map_path: Path, manifest: dict[str, dict[str, Any]]) -> None:
+    """Write a browser-loadable relative-path to ImageKit URL map."""
+    mapping = {
+        rel_path: info.get("url", "")
+        for rel_path, info in sorted(manifest.items())
+        if info.get("url")
+    }
+    map_path.write_text(
+        "window.QIMG=" + json.dumps(mapping, ensure_ascii=False, separators=(",", ":")) + ";",
+        encoding="utf-8",
+    )
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Upload question/solution images to ImageKit.")
     parser.add_argument(
@@ -190,6 +203,12 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path(".imagekit_manifest.json"),
         help="JSON file recording uploaded URLs for resume (default: .imagekit_manifest.json)",
+    )
+    parser.add_argument(
+        "--map-output",
+        type=Path,
+        default=None,
+        help="Generate a browser image URL map at this path from the manifest",
     )
     parser.add_argument(
         "--force",
@@ -249,6 +268,9 @@ def main() -> int:
         return 1
 
     if not pending:
+        if args.map_output:
+            save_image_map(args.map_output, manifest)
+            print(f"Saved browser image map to {args.map_output}")
         print("All images are already recorded in the manifest. Use --force to re-upload.")
         return 0
 
@@ -284,6 +306,9 @@ def main() -> int:
                 print(f"ERROR: {exc}", file=sys.stderr)
 
     save_manifest(args.manifest, manifest)
+    if args.map_output:
+        save_image_map(args.map_output, manifest)
+        print(f"Saved browser image map to {args.map_output}")
 
     if failures:
         print(f"Completed with {len(failures)} failure(s). Re-run to resume remaining files.", file=sys.stderr)
