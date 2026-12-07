@@ -1,5 +1,5 @@
 (function(){
-const {D,C}=FX; const IMGSRC=p=>'images/'+p;
+const {D,C}=FX; const IMGSRC=FX.imageSrc;
 const PER=20;
 const chs=[...new Map(D.map(q=>[q.ch,q.chn])).entries()].sort((a,b)=>a[0]-b[0]);
 const chName=Object.fromEntries(chs);
